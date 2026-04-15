@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-turbopack)",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(npm uninstall *)",
+      "Bash(taskkill /PID 20376 /F)",
+      "Bash(cmd /c \"taskkill /PID 20376 /F\")",
+      "Bash(cmd /c \"taskkill /F /IM node.exe\")",
+      "Bash(cmd /c \"wmic process where processid=20376 get ProcessId,Name 2>&1\")",
+      "Bash(cmd /c \"del /F /Q \\\\\"d:\\\\projetosPessoais\\\\portifolio-hawe\\\\.next\\\\dev\\\\logs\\\\next-development.log\\\\\" 2>&1 & rmdir /S /Q \\\\\"d:\\\\projetosPessoais\\\\portifolio-hawe\\\\.next\\\\\" 2>&1 & echo done\")",
+      "Bash(cmd /c \"del /F \\\\\"d:\\\\projetosPessoais\\\\portifolio-hawe\\\\.next\\\\dev\\\\lock\\\\\" 2>&1 & echo ok\")",
+      "Bash(cmd /c \"handle.exe \\\\\"d:\\\\projetosPessoais\\\\portifolio-hawe\\\\.next\\\\dev\\\\lock\\\\\" 2>&1\")",
+      "Bash(cmd /c \"wmic process where \\\\\"name like '%node%'\\\\\" get ProcessId,CommandLine 2>&1\")",
+      "Bash(cmd /c \"tasklist /FI \\\\\"IMAGENAME eq node.exe\\\\\" 2>&1\")",
+      "Bash(cmd /c \"netstat -ano | findstr :3000 2>&1\")",
+      "Bash(powershell -Command \"Test-Path 'd:\\\\projetosPessoais\\\\portifolio-hawe\\\\.next\\\\dev\\\\lock'\")",
+      "Bash(powershell -Command \"Remove-Item -Recurse -Force 'd:\\\\projetosPessoais\\\\portifolio-hawe\\\\.next' -ErrorAction SilentlyContinue; Write-Host 'cleaned'\")",
+      "Bash(powershell -Command \"Remove-Item -Recurse -Force 'd:\\\\projetosPessoais\\\\portifolio-hawe\\\\.next' -ErrorAction SilentlyContinue; Write-Host 'ok'\")",
+      "Bash(cmd /c \"taskkill /F /IM node.exe 2>&1 & echo killed\")",
+      "Bash(powershell -Command \"Remove-Item -Recurse -Force 'd:\\\\projetosPessoais\\\\portifolio-hawe\\\\.next' -ErrorAction SilentlyContinue; Write-Host 'cache cleared'\")"
+    ]
+  }
+}

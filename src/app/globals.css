@@ -1,0 +1,382 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+/* ════════════════════════════════════════
+   DESIGN TOKENS — cores fixas da paleta
+════════════════════════════════════════ */
+@theme {
+  /* Melody rosa */
+  --color-melody-50:  #fff0f5;
+  --color-melody-100: #ffe0ec;
+  --color-melody-200: #ffb7d0;
+  --color-melody-300: #ff85a8;
+  --color-melody-400: #ff5c8a;
+  --color-melody-500: #ff2d6b;
+
+  /* Petal suave */
+  --color-petal-50:  #fff5f8;
+  --color-petal-100: #ffe8f0;
+  --color-petal-200: #ffc8db;
+  --color-petal-300: #ffaac7;
+
+  /* Lilac / roxo */
+  --color-lilac-100: #f3e8ff;
+  --color-lilac-200: #e9d5ff;
+  --color-lilac-300: #d8b4fe;
+  --color-lilac-400: #c084fc;
+  --color-lilac-500: #a855f7;
+  --color-lilac-600: #9333ea;
+
+  /* Kuromi dark */
+  --color-kuromi-950: #0d0714;
+  --color-kuromi-900: #140b1e;
+  --color-kuromi-800: #1e1030;
+  --color-kuromi-700: #2a1545;
+  --color-kuromi-600: #3b1f62;
+
+  /* Kuromi acento */
+  --color-kpink-400: #f472b6;
+  --color-kpink-500: #ec4899;
+  --color-kpink-300: #f9a8d4;
+
+  /* Fontes */
+  --font-display: var(--font-nunito);
+  --font-body:    var(--font-quicksand);
+  --font-accent:  var(--font-pacifico);
+}
+
+/* ════════════════════════════════════════
+   TEMA LIGHT — My Melody 🌸
+════════════════════════════════════════ */
+:root {
+  --bg:            #fff0f5;
+  --bg-2:          #fff5f8;
+  --bg-card:       #ffffff;
+  --bg-card-2:     #fff8fb;
+  --fg:            #4a1942;
+  --fg-2:          #7c3a6e;
+  --fg-muted:      #b07aa0;
+  --border:        #ffc8db;
+  --border-2:      #ffaac7;
+  --accent:        #ff85a8;
+  --accent-2:      #c084fc;
+  --accent-glow:   rgba(255,133,168,0.35);
+  --accent-shadow: rgba(255,133,168,0.18);
+  --scrollbar:     #ffaac7;
+  --selection-bg:  #ffb7d0;
+  --selection-fg:  #4a1942;
+  --dot-color:     #ffc8db;
+  --gradient-hero: linear-gradient(135deg, #fff0f5 0%, #fff5f8 50%, #f3e8ff 100%);
+  --gradient-btn:  linear-gradient(135deg, #ff85a8, #c084fc);
+  --gradient-text: linear-gradient(135deg, #ff85a8 0%, #c084fc 50%, #ff5c8a 100%);
+  --gradient-ring: linear-gradient(90deg, #ff85a8, #c084fc);
+  --navbar-bg:     rgba(255,255,255,0.85);
+  --navbar-border: #ffc8db;
+}
+
+/* ════════════════════════════════════════
+   TEMA DARK — Kuromi 💜
+════════════════════════════════════════ */
+.dark {
+  --bg:            #0d0714;
+  --bg-2:          #110920;
+  --bg-card:       #1a0d30;
+  --bg-card-2:     #221040;
+  --fg:            #ede0ff;
+  --fg-2:          #c4a8f0;
+  --fg-muted:      #8a6ab5;
+  --border:        #3a1d6e;
+  --border-2:      #5530a0;
+  --accent:        #a855f7;   /* roxo — cor principal Kuromi */
+  --accent-2:      #7c3aed;   /* roxo escuro como secundário */
+  --accent-pink:   #e879f9;   /* pink magenta como destaque pontual */
+  --accent-glow:   rgba(168,85,247,0.45);
+  --accent-shadow: rgba(124,58,237,0.25);
+  --scrollbar:     #5530a0;
+  --selection-bg:  #3a1d6e;
+  --selection-fg:  #e9d5ff;
+  --dot-color:     #1a0d30;
+  --gradient-hero: linear-gradient(135deg, #0d0714 0%, #110920 50%, #180a2e 100%);
+  --gradient-btn:  linear-gradient(135deg, #7c3aed, #a855f7);
+  --gradient-text: linear-gradient(135deg, #c084fc 0%, #a855f7 50%, #7c3aed 100%);
+  --gradient-ring: linear-gradient(90deg, #7c3aed, #a855f7);
+  --navbar-bg:     rgba(13,7,20,0.92);
+  --navbar-border: #3b1f62;
+}
+
+/* ════════════════════════════════════════
+   SCROLLBAR
+════════════════════════════════════════ */
+::-webkit-scrollbar        { width: 8px; }
+::-webkit-scrollbar-track  { background: var(--bg); }
+::-webkit-scrollbar-thumb  { background: var(--scrollbar); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+::selection { background: var(--selection-bg); color: var(--selection-fg); }
+
+/* ════════════════════════════════════════
+   BASE
+════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body), 'Quicksand', sans-serif;
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display), 'Nunito', sans-serif;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* ════════════════════════════════════════
+   PADRÕES DE FUNDO
+════════════════════════════════════════ */
+.bg-dots {
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-hearts {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ctext y='28' font-size='16' opacity='0.06'%3E%E2%99%A5%3C/text%3E%3C/svg%3E");
+}
+
+/* ════════════════════════════════════════
+   GRADIENTES DE TEXTO
+════════════════════════════════════════ */
+.text-gradient-melody {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ════════════════════════════════════════
+   CARDS
+════════════════════════════════════════ */
+.card-melody {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 20px var(--accent-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.4s ease, border-color 0.4s ease;
+  will-change: transform;
+}
+.card-melody:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px var(--accent-glow);
+}
+
+.card-project {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 20px var(--accent-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.4s ease, border-color 0.4s ease;
+  will-change: transform;
+}
+.card-project:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px var(--accent-glow);
+}
+.card-project:hover .card-project-emoji  { transform: scale(1.2) rotate(-5deg); }
+.card-project:hover .card-project-shine  { background-color: rgba(255,255,255,0.08); }
+
+/* ════════════════════════════════════════
+   BOTÕES
+════════════════════════════════════════ */
+.btn-melody {
+  background: var(--gradient-btn);
+  color: #ffffff;
+  font-family: var(--font-display), 'Nunito', sans-serif;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 16px var(--accent-glow);
+  letter-spacing: 0.03em;
+  display: inline-block;
+  text-decoration: none;
+}
+.btn-melody:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.btn-outline-melody {
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-display), 'Nunito', sans-serif;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 0.7rem 1.9rem;
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-block;
+  text-decoration: none;
+}
+.btn-outline-melody:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ════════════════════════════════════════
+   SOCIAL / TAGS
+════════════════════════════════════════ */
+.social-icon {
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.social-icon:hover {
+  transform: translateY(-3px) scale(1.15);
+  background-color: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.tag-pill {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tag-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--accent-shadow);
+}
+
+/* ════════════════════════════════════════
+   SECTION TITLE
+════════════════════════════════════════ */
+section { position: relative; overflow: hidden; }
+
+.section-title { position: relative; display: inline-block; }
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -6px; left: 0;
+  width: 100%; height: 4px;
+  background: var(--gradient-ring);
+  border-radius: 9999px;
+}
+
+/* ════════════════════════════════════════
+   ANIMATE SHIMMER
+════════════════════════════════════════ */
+.animate-shimmer {
+  background: linear-gradient(90deg, var(--border) 25%, var(--bg) 50%, var(--border) 75%);
+  background-size: 200% auto;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* ════════════════════════════════════════
+   OVERRIDES KUROMI — pink magenta pontual
+   (só no dark, onde --accent-pink existe)
+════════════════════════════════════════ */
+
+/* Underline do título de seção: roxo → pink */
+.dark .section-title::after {
+  background: linear-gradient(90deg, #7c3aed, #e879f9);
+}
+
+/* Gradiente do texto título: roxo claro → pink */
+.dark .text-gradient-melody {
+  background: linear-gradient(135deg, #c084fc 0%, #a855f7 40%, #e879f9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Barra de skill: roxo sólido com toque pink no fim */
+.dark .animate-shimmer {
+  background: linear-gradient(90deg, #3a1d6e 25%, #221040 50%, #3a1d6e 75%);
+  background-size: 200% auto;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* Social icon hover no dark: roxo */
+.dark .social-icon:hover {
+  background-color: #7c3aed;
+  border-color: #7c3aed;
+}
+
+/* Botão outline hover no dark: roxo */
+.dark .btn-outline-melody {
+  color: #a855f7;
+  border-color: #a855f7;
+}
+.dark .btn-outline-melody:hover {
+  background: #7c3aed;
+  color: #ffffff;
+  border-color: #7c3aed;
+}
+
+/* Tag pill hover no dark */
+.dark .tag-pill:hover {
+  box-shadow: 0 4px 14px rgba(168,85,247,0.35);
+}
+
+/* Scrollbar hover no dark: pink magenta como destaque */
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #e879f9;
+}
+
+/* ════════════════════════════════════════
+   KEYFRAMES
+════════════════════════════════════════ */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.15); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.1); }
+  70%       { transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes ribbonWave {
+  0%, 100% { transform: rotate(-3deg); }
+  50%       { transform: rotate(3deg); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes blobMorph {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50%       { border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%; }
+}
+@keyframes scrollDot {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes themeSwap {
+  0%   { transform: scale(1) rotate(0deg); }
+  50%  { transform: scale(0) rotate(180deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+/* ════════════════════════════════════════
+   UTILITY CLASSES
+════════════════════════════════════════ */
+.animate-float         { animation: float 4s ease-in-out infinite; }
+.animate-float-delayed { animation: float 4s ease-in-out 1.5s infinite; }
+.animate-heartbeat     { animation: heartbeat 1.5s ease-in-out infinite; }
+.animate-ribbon        { animation: ribbonWave 2s ease-in-out infinite; }
+.animate-fadeIn        { animation: fadeIn 0.6s ease-out; }
